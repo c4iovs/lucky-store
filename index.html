@@ -188,7 +188,14 @@
   .total-colab b{font-family:var(--serif);font-size:1.6rem;color:var(--roxo-900);margin-left:6px;letter-spacing:0;text-transform:none}
 
   /* lançamento */
-  .lancar{display:grid;grid-template-columns:1fr 92px;gap:8px;padding:14px 18px 6px}
+  .lancar{display:grid;grid-template-columns:1fr;gap:10px;padding:14px 18px 6px}
+  .tipos{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  label.tipo{position:relative;display:block;margin:0;cursor:pointer;text-transform:none;letter-spacing:0;font-size:.84rem;font-weight:700;color:var(--roxo-900)}
+  label.tipo span{display:block;text-align:center;padding:11px 8px;border:1px solid var(--bege-300);border-radius:10px;background:var(--bege-50);transition:.15s}
+  label.tipo:hover span{border-color:var(--roxo-300)}
+  label.tipo input{position:absolute;opacity:0;width:0;height:0;padding:0;border:0;pointer-events:none}
+  label.tipo input:checked + span{background:var(--roxo-700);color:#fff;border-color:var(--roxo-700)}
+  label.tipo input:focus-visible + span{box-shadow:0 0 0 3px rgba(122,58,166,.25)}
   .lancar input{padding:10px 12px;font-size:.9rem;background:var(--bege-50)}
   .lancar input:focus{background:#fff}
   .lancar input[type=number]{text-align:center;-moz-appearance:textfield}
@@ -264,6 +271,80 @@
   .modal-foot .tot{font-size:.74rem;text-transform:uppercase;letter-spacing:.1em;color:var(--suave);font-weight:700}
   .modal-foot .tot b{font-family:var(--serif);font-size:1.7rem;color:var(--roxo-900);margin-left:6px;letter-spacing:0;text-transform:none}
   .carregando{padding:34px;text-align:center;color:var(--suave);font-weight:600;font-size:.9rem}
+
+  /* ---------- abas ---------- */
+  .abas{display:inline-flex;gap:4px;background:#fff;border:1px solid var(--bege-200);border-radius:14px;padding:5px;margin-bottom:22px;box-shadow:var(--sombra)}
+  .aba{border:none;background:transparent;padding:10px 20px;border-radius:10px;font-weight:700;font-size:.88rem;color:var(--suave);cursor:pointer;transition:.15s}
+  .aba:hover{color:var(--roxo-700)}
+  .aba.ativa{background:var(--roxo-700);color:#fff}
+  .resumo-tipos{display:flex;gap:8px;flex-wrap:wrap;padding-top:14px}
+
+  /* ---------- estoque ---------- */
+  .titulo-sec{font-family:var(--serif);font-size:1.9rem;color:var(--roxo-900);font-weight:600;line-height:1.1}
+  .sub-sec{font-size:.84rem;color:var(--suave);margin-top:6px;max-width:560px;line-height:1.5}
+  .est-barra{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .est-add{display:flex;gap:8px;flex:1;min-width:260px;max-width:560px}
+  .est-add input{padding:10px 12px;font-size:.9rem}
+  label.filtro{display:flex;align-items:center;gap:8px;margin:0;text-transform:none;letter-spacing:0;font-size:.84rem;font-weight:600;color:var(--texto);cursor:pointer}
+  label.filtro input{width:auto;accent-color:var(--roxo-700)}
+  .est-card{background:#fff;border:1px solid var(--bege-200);border-radius:20px;box-shadow:var(--sombra);overflow:hidden;margin-top:6px}
+  .est-linha{display:grid;grid-template-columns:1.3fr .8fr 1.5fr 1.8fr 84px;gap:14px;align-items:center;padding:14px 22px;border-top:1px solid var(--bege-100);box-shadow:inset 3px 0 0 transparent}
+  .est-linha.cab{border-top:none;background:var(--bege-50);font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--suave);padding-top:12px;padding-bottom:12px}
+  .est-linha.velho{box-shadow:inset 3px 0 0 #e0a93a}
+  .e-cor{display:flex;align-items:center;gap:10px;font-weight:700}
+  .e-qtd b{font-family:var(--serif);font-size:1.8rem;color:var(--roxo-900);line-height:1;font-weight:700}
+  .e-qtd small{display:block;font-size:.66rem;color:var(--suave);font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-top:3px}
+  .e-quando{display:flex;flex-direction:column;gap:3px;font-size:.76rem;color:var(--suave);font-weight:600}
+  .e-quando em{font-style:normal;color:var(--texto);font-weight:700;font-size:.82rem}
+  .bd{display:inline-block;width:max-content;font-size:.64rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;padding:3px 9px;border-radius:999px}
+  .bd.ok{background:#e4f3ea;color:var(--ok)}
+  .bd.aviso{background:#fbf0d9;color:#8a5a00}
+  .bd.ruim{background:#fbe9ed;color:var(--erro)}
+  .e-novo{display:flex;gap:6px;align-items:center}
+  .e-novo input{width:96px;padding:9px 8px;text-align:center;font-weight:800;font-size:.9rem;-moz-appearance:textfield}
+  .e-novo input::-webkit-outer-spin-button,.e-novo input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .e-acoes{display:flex;gap:2px;justify-content:flex-end}
+  .estvazio{padding:50px 20px;text-align:center;color:var(--suave);font-weight:600;font-size:.92rem}
+  @media(max-width:760px){
+    .est-linha.cab{display:none}
+    .est-linha{grid-template-columns:1fr auto;gap:10px 12px;padding:16px 18px}
+    .e-quando,.e-novo,.e-acoes{grid-column:1 / -1}
+    .e-acoes{justify-content:flex-end}
+  }
+
+  /* ---------- cerdas ---------- */
+  .subtitulo{font-family:var(--serif);font-size:1.45rem;color:var(--roxo-900);font-weight:600;margin:34px 0 8px}
+  .tipos.tres{grid-template-columns:repeat(3,1fr)}
+  .cerdas-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px;margin-top:8px;align-items:start}
+  .cerda{background:#fff;border:1px solid var(--bege-200);border-radius:20px;box-shadow:var(--sombra);overflow:hidden}
+  .cerda-head{display:flex;align-items:center;gap:16px;padding:22px 24px 18px;background:linear-gradient(180deg,var(--bege-50),#fff);border-bottom:1px solid var(--bege-100)}
+  .swatch{flex:none;width:48px;height:48px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.16),0 6px 14px -6px rgba(0,0,0,.45)}
+  .cerda-nome{flex:1;font-family:var(--serif);font-size:1.7rem;font-weight:600;color:var(--roxo-900);line-height:1}
+  .cerda-nome small{display:block;font-family:var(--sans);font-size:.66rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--suave);margin-top:6px}
+  .cerda-qtd{text-align:right}
+  .cerda-qtd b{display:block;font-family:var(--serif);font-size:2.8rem;line-height:1;color:var(--roxo-900);font-weight:700}
+  .cerda-qtd small{display:block;font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--suave);margin-top:4px}
+  .cerda-quando{padding:14px 24px 0;display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;font-size:.78rem;color:var(--suave);font-weight:600}
+  .cerda-quando em{font-style:normal;color:var(--texto);font-weight:700}
+  .cerda-form{padding:14px 24px 6px;display:grid;gap:10px}
+  .cerda-linha{display:flex;gap:8px}
+  .cerda-linha input{flex:1;min-width:0;text-align:center;font-weight:800;-moz-appearance:textfield}
+  .cerda-linha input::-webkit-outer-spin-button,.cerda-linha input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .cerda .dica{padding:0 24px 20px;line-height:1.5}
+  .mov{display:grid;grid-template-columns:1.4fr 1fr 1.5fr .8fr;gap:14px;align-items:center;padding:13px 22px;border-top:1px solid var(--bege-100);font-size:.86rem}
+  .mov.cab{border-top:none;background:var(--bege-50);font-size:.66rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--suave);padding-top:12px;padding-bottom:12px}
+  .mov .quando{display:flex;flex-direction:column;gap:2px;font-weight:700}
+  .mov .quando small{font-weight:600;color:var(--suave);font-size:.74rem}
+  .mov .cor{display:flex;align-items:center;gap:9px;font-weight:700}
+  .mov .delta{display:flex;align-items:center;gap:9px;font-weight:800}
+  .mov .fim{text-align:right;font-family:var(--serif);font-size:1.4rem;font-weight:700;color:var(--roxo-900);line-height:1}
+  .mov .fim small{display:block;font-family:var(--sans);font-size:.68rem;color:var(--suave);font-weight:600;margin-top:4px}
+  .bd.cont{background:var(--roxo-100);color:var(--roxo-700)}
+  @media(max-width:760px){
+    .cerdas-grid{grid-template-columns:1fr}
+    .mov.cab{display:none}
+    .mov{grid-template-columns:1fr auto;gap:8px 12px;padding:14px 18px}
+  }
 
   /* ---------- usuários ---------- */
   .sec{padding:18px 0 6px}
@@ -388,6 +469,13 @@
     </header>
 
     <main class="main">
+      <nav class="abas" role="tablist" aria-label="Seções">
+        <button class="aba ativa" id="abaEstoque" role="tab" aria-selected="true" type="button">Painel de capas</button>
+        <button class="aba" id="abaCerdas" role="tab" aria-selected="false" type="button">Painel de cerdas</button>
+        <button class="aba" id="abaProducao" role="tab" aria-selected="false" type="button">Controle de produção</button>
+      </nav>
+
+      <div id="viewProducao" class="hidden">
       <div class="toolbar">
         <div class="datanav">
           <button class="nav" id="diaAnterior" type="button" title="Dia anterior" aria-label="Dia anterior">‹</button>
@@ -403,6 +491,50 @@
       </div>
 
       <div class="grade" id="lista"></div>
+      </div>
+
+      <div id="viewEstoque">
+        <div class="toolbar">
+          <div>
+            <h2 class="titulo-sec">Painel de capas</h2>
+            <p class="sub-sec">Caixas em estoque por cor. Digite a contagem do dia e pressione Enter (vai para a próxima cor). Use ✓ para confirmar que a quantidade continua a mesma. A data da última atualização é registrada pelo servidor.</p>
+          </div>
+          <div class="toolbar-dir">
+            <span class="status" id="statusEst"></span>
+            <div class="kpi"><span class="rot">Total em estoque</span><strong id="estTotal">0</strong></div>
+            <div class="kpi"><span class="rot">Atualizadas hoje</span><strong id="estHoje">0/0</strong></div>
+          </div>
+        </div>
+
+        <div class="est-barra">
+          <form id="formAddCor" class="est-add" autocomplete="off">
+            <input id="novasCores" placeholder="Adicionar cor(es) — separe por vírgula" maxlength="600" aria-label="Adicionar cores">
+            <button class="btn small" type="submit">Adicionar</button>
+          </form>
+          <label class="filtro"><input type="checkbox" id="soPendentes"> <span>Mostrar só as não atualizadas hoje</span></label>
+        </div>
+        <div class="msg" id="estMsg" style="margin:0 0 8px"></div>
+
+        <div class="est-card" id="estLista"></div>
+      </div>
+
+      <div id="viewCerdas" class="hidden">
+        <div class="toolbar">
+          <div>
+            <h2 class="titulo-sec">Painel de cerdas</h2>
+            <p class="sub-sec">Estoque de cerdas pretas e brancas. Registre cada <b>entrada</b> e <b>saída</b> na hora, ou faça a <b>contagem</b> para acertar o total. Cada lançamento guarda data, hora e usuário.</p>
+          </div>
+          <div class="toolbar-dir">
+            <span class="status" id="statusCerdas"></span>
+            <div class="kpi"><span class="rot">Total em estoque</span><strong id="cerdasTotal">0</strong></div>
+          </div>
+        </div>
+        <div class="msg" id="cerdasMsg" style="margin:0 0 10px"></div>
+        <div class="cerdas-grid" id="cerdasGrid"></div>
+
+        <h3 class="subtitulo">Últimas movimentações</h3>
+        <div class="est-card" id="cerdasHist"></div>
+      </div>
     </main>
   </section>
 
@@ -429,6 +561,20 @@
     </div>
   </div>
 
+  <!-- =============== MODAL: HISTÓRICO DO ESTOQUE =============== -->
+  <div class="overlay hidden" id="overlayHist">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="histTitulo">
+      <div class="modal-head">
+        <div>
+          <h3 id="histTitulo">Histórico</h3>
+          <p>Últimas contagens registradas para esta cor</p>
+        </div>
+        <button class="icone" id="fecharHist" type="button" aria-label="Fechar" style="color:var(--suave);font-size:1.1rem">✕</button>
+      </div>
+      <div class="modal-corpo" id="histCorpo"></div>
+    </div>
+  </div>
+
   <!-- =============== MODAL: USUÁRIOS / MINHA CONTA =============== -->
   <div class="overlay hidden" id="overlayUsr">
     <div class="modal" role="dialog" aria-modal="true" aria-labelledby="usrTitulo">
@@ -443,22 +589,18 @@
     </div>
   </div>
 
-<datalist id="cores">
-  <option value="Preta"><option value="Rosa"><option value="Azul"><option value="Vermelha">
-  <option value="Verde"><option value="Roxa"><option value="Branca"><option value="Amarela">
-</datalist>
 
 <script>
 /* ============================================================
    LUCKY STORE – versão com banco de dados (Supabase)
    ============================================================ */
-const SUPABASE_URL = 'https://ypvgyboorhmvoxuwkvxl.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_0TIbA12nTT0F8lyp-d4bZg_OeN_Gdn_';
+const SUPABASE_URL = 'https://enlujmnxmiuzbkzcmhgs.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_Mj92DlOVYxL62FCtyi4nOQ_pk2rhpM4';
 /* ============================================================ */
 
 const $ = id => document.getElementById(id);
 const configurado = () => /^https:\/\/.+/.test(SUPABASE_URL) && SUPABASE_KEY.length > 20 && !SUPABASE_KEY.startsWith('COLE_');
-const MAX_VISIVEIS = 3;
+const TIPOS = ['Caixa pequena', 'Caixa Alcoa'];
 
 /* ---------- conversa com o banco ---------- */
 async function rpc(nome, args){
@@ -502,6 +644,8 @@ function corHex(nome){
   let h = 0; for(const ch of n) h = (h*31 + ch.charCodeAt(0)) % 360;
   return `hsl(${h} 38% 58%)`;
 }
+const COR_TIPO = { 'caixa pequena': '#c9a86a', 'caixa alcoa': '#7a3aa6' };
+const tipoHex = nome => COR_TIPO[norm(nome)] || corHex(nome);
 
 /* ---------- datas ---------- */
 const pad = n => String(n).padStart(2,'0');
@@ -725,6 +869,7 @@ async function abrirApp(){
   $('nomeUsuario').textContent = 'Olá, ' + (sessionStorage.getItem('ls_user') || 'admin');
   $('btnUsuarios').textContent = papel === 'admin' ? 'Usuários' : 'Minha conta';
   setStatus('');
+  irAba('estoque');
 }
 
 function atualizarTotais(){
@@ -733,8 +878,7 @@ function atualizarTotais(){
 }
 
 function cardHTML(c){
-  const visiveis = c.itens.slice(-MAX_VISIVEIS);
-  const ocultos = c.itens.length - visiveis.length;
+  const visiveis = c.itens;
   const inicial = esc((c.nome.trim().charAt(0) || '?').toUpperCase());
   return `
     <article class="colab" data-c="${c.id}">
@@ -751,26 +895,28 @@ function cardHTML(c){
       </div>
 
       <form class="lancar" data-form="lancar" autocomplete="off">
-        <input data-campo="novaCor" list="cores" placeholder="Cor da escova" maxlength="40" aria-label="Cor da escova">
-        <input data-campo="novaQtd" type="number" min="1" inputmode="numeric" placeholder="Qtd" aria-label="Quantidade">
+        <div class="tipos" role="radiogroup" aria-label="Tipo de caixa">
+          ${TIPOS.map(t => `<label class="tipo"><input type="radio" name="tipo-${c.id}" value="${t}" ${(c.tipo || TIPOS[0]) === t ? 'checked' : ''}><span>${t}</span></label>`).join('')}
+        </div>
+        <input data-campo="novaQtd" type="number" min="1" inputmode="numeric" placeholder="Quantidade de caixas" aria-label="Quantidade de caixas">
         <button type="submit" hidden></button>
       </form>
-      <div class="dica">Digite a quantidade e pressione <kbd>Enter</kbd> — cores repetidas são somadas.</div>
+      <div class="dica">Escolha o tipo, digite a quantidade e pressione <kbd>Enter</kbd> — o mesmo tipo é somado.</div>
 
       ${visiveis.length ? `
       <ul class="tabela">
-        <li class="cab"><span>Data</span><span>Cor</span><span style="text-align:center">Qtd</span><span></span></li>
+        <li class="cab"><span>Data</span><span>Tipo</span><span style="text-align:center">Qtd</span><span></span></li>
         ${visiveis.map(i => `
         <li data-i="${i.id}">
           <span class="d">${br(dataSel).slice(0,5)}</span>
-          <span class="c"><i class="dot" style="background:${corHex(i.cor)}"></i><span class="nm">${esc(i.cor || '—')}</span></span>
+          <span class="c"><i class="dot" style="background:${tipoHex(i.cor)}"></i><span class="nm">${esc(i.cor || '—')}</span></span>
           <input class="q" data-campo="qtd" type="number" min="0" inputmode="numeric" value="${Number(i.qtd)||0}" aria-label="Quantidade de ${esc(i.cor)}">
           <button class="xi" data-acao="excluirItem" title="Remover" aria-label="Remover">✕</button>
         </li>`).join('')}
       </ul>` : `<div class="vazio-dia">Sem produção registrada em ${br(dataSel)}.</div>`}
 
       <div class="colab-foot">
-        <span class="ocultos">${ocultos > 0 ? `+${ocultos} ${ocultos === 1 ? 'cor anterior' : 'cores anteriores'}` : 'Últimas 3 cores'}</span>
+        <span class="ocultos">Histórico por dia</span>
         <button class="btn ghost small" data-acao="completo" type="button">Relatório completo</button>
       </div>
     </article>`;
@@ -794,7 +940,7 @@ function atualizarCard(c){
   atualizarTotais();
 }
 function focarCor(c){
-  const el = $('lista').querySelector(`[data-c="${c.id}"] [data-campo="novaCor"]`);
+  const el = $('lista').querySelector(`[data-c="${c.id}"] [data-campo="novaQtd"]`);
   if(el) el.focus();
 }
 
@@ -824,7 +970,7 @@ function alternarPop(abrir){
 $('btnNovoColab').addEventListener('click', e=>{ e.stopPropagation(); alternarPop(); });
 $('popColab').addEventListener('click', e=> e.stopPropagation());
 document.addEventListener('click', ()=> alternarPop(false));
-document.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ alternarPop(false); fecharRelatorio(); fecharUsuarios(); } });
+document.addEventListener('keydown', e=>{ if(e.key === 'Escape'){ alternarPop(false); fecharRelatorio(); fecharUsuarios(); fecharHist(); } });
 
 $('formAddColab').addEventListener('submit', async e=>{
   e.preventDefault();
@@ -870,12 +1016,12 @@ $('lista').addEventListener('submit', async e=>{
   e.preventDefault();
   const form = e.target.closest('[data-form="lancar"]'); if(!form) return;
   const c = colabs.find(x=>x.id === form.closest('[data-c]').dataset.c);
-  const inCor = form.querySelector('[data-campo="novaCor"]');
   const inQtd = form.querySelector('[data-campo="novaQtd"]');
+  const marcado = form.querySelector('input[type="radio"]:checked');
   const qtd = parseInt(inQtd.value, 10);
-  if(!inCor.value.trim()){ inCor.focus(); return; }
+  if(!marcado) return;
   if(!(qtd > 0)){ inQtd.focus(); return; }
-  if(await lancar(c, inCor.value, qtd)){
+  if(await lancar(c, marcado.value, qtd)){
     atualizarCard(c);
     focarCor(c);
   }
@@ -885,10 +1031,7 @@ $('lista').addEventListener('submit', async e=>{
 $('lista').addEventListener('keydown', e=>{
   if(e.key !== 'Enter') return;
   const campo = e.target.dataset && e.target.dataset.campo;
-  if(campo === 'novaCor'){
-    const qtd = e.target.closest('form').querySelector('[data-campo="novaQtd"]');
-    if(!qtd.value){ e.preventDefault(); qtd.focus(); }
-  }else if(campo === 'nome' || campo === 'qtd'){
+  if(campo === 'nome' || campo === 'qtd'){
     e.preventDefault(); e.target.blur();
   }
 });
@@ -938,7 +1081,7 @@ $('lista').addEventListener('input', e=>{
 $('btnRelatorio').addEventListener('click', async ()=>{
   if(typeof XLSX === 'undefined') return alert('Não consegui carregar o gerador de Excel. Verifique sua internet e tente de novo.');
   await descarregar();
-  const linhas = [['Data','Nome do colaborador','Cor da escova','Quantidade produzida','Total produzido por colaborador']];
+  const linhas = [['Data','Nome do colaborador','Tipo de caixa','Caixas produzidas','Total de caixas por colaborador']];
   let geral = 0, tem = false;
   colabs.forEach(c=>{
     if(!c.itens.length) return;
@@ -1020,14 +1163,17 @@ function desenharRelatorio(){
   const total = relLinhas.reduce((s,l)=> s + l.qtd, 0);
   $('relTotal').textContent = total;
   if(!relLinhas.length){ corpo.innerHTML = '<div class="carregando">Nenhuma produção registrada neste período.</div>'; return; }
+  const porTipo = new Map();
+  relLinhas.forEach(l => porTipo.set(l.cor, (porTipo.get(l.cor) || 0) + l.qtd));
+  const resumo = `<div class="resumo-tipos">${[...porTipo].map(([t, n]) => `<span class="tag adm">${esc(t)}: ${n}</span>`).join('')}</div>`;
   const porDia = new Map();
   relLinhas.forEach(l => { if(!porDia.has(l.data)) porDia.set(l.data, []); porDia.get(l.data).push(l); });
-  corpo.innerHTML = [...porDia.entries()].map(([d, arr]) => `
+  corpo.innerHTML = resumo + [...porDia.entries()].map(([d, arr]) => `
     <div class="grp">
       <div class="grp-head"><b>${br(d)}</b><span>${arr.reduce((s,l)=>s+l.qtd,0)} un.</span></div>
       ${arr.map(l => `
         <div class="grp-row">
-          <span class="c"><i class="dot" style="background:${corHex(l.cor)}"></i>${esc(l.cor)}</span>
+          <span class="c"><i class="dot" style="background:${tipoHex(l.cor)}"></i>${esc(l.cor)}</span>
           <span class="n">${l.qtd}</span>
         </div>`).join('')}
     </div>`).join('');
@@ -1037,7 +1183,7 @@ $('relExcel').addEventListener('click', ()=>{
   if(typeof XLSX === 'undefined') return alert('Não consegui carregar o gerador de Excel. Verifique sua internet e tente de novo.');
   if(!relLinhas.length) return alert('Não há produção neste período.');
   const nome = relColab ? relColab.nome : 'colaborador';
-  const dados = [['Data','Nome do colaborador','Cor da escova','Quantidade produzida']];
+  const dados = [['Data','Nome do colaborador','Tipo de caixa','Caixas produzidas']];
   relLinhas.forEach(l => dados.push([br(l.data), nome, l.cor, l.qtd]));
   dados.push([]);
   dados.push(['', 'TOTAL', '', relLinhas.reduce((s,l)=>s+l.qtd,0)]);
@@ -1175,6 +1321,377 @@ $('usrCorpo').addEventListener('click', async e=>{
     if(err && err.codigo === 'sessao_invalida') return tratarErro(err);
     usrMsg(textoErroUsr(err), 'erro');
   }
+});
+
+/* ---------- abas ---------- */
+const ABAS = {
+  estoque:  ['abaEstoque',  'viewEstoque'],     // painel de capas
+  cerdas:   ['abaCerdas',   'viewCerdas'],      // painel de cerdas
+  producao: ['abaProducao', 'viewProducao']     // controle de produção
+};
+function irAba(nome){
+  Object.entries(ABAS).forEach(([k, [aba, view]]) => {
+    const ativa = k === nome;
+    $(view).classList.toggle('hidden', !ativa);
+    $(aba).classList.toggle('ativa', ativa);
+    $(aba).setAttribute('aria-selected', String(ativa));
+  });
+  if(nome === 'estoque') carregarEstoque();
+  if(nome === 'cerdas') carregarCerdas();
+}
+$('abaEstoque').addEventListener('click', ()=> irAba('estoque'));
+$('abaCerdas').addEventListener('click', ()=> irAba('cerdas'));
+$('abaProducao').addEventListener('click', ()=> irAba('producao'));
+
+/* tipo de caixa escolhido em cada card de colaborador */
+$('lista').addEventListener('change', e=>{
+  if(e.target.type !== 'radio') return;
+  const c = colabs.find(x=>x.id === e.target.closest('[data-c]').dataset.c);
+  if(c) c.tipo = e.target.value;
+});
+
+/* ---------- estoque de capas ---------- */
+let estoque = [];
+let soPendentes = false;
+
+function setStatusEst(tipo){
+  const el = $('statusEst');
+  el.className = 'status ' + (tipo === 'erro' ? 'erro' : tipo === 'salvo' ? 'ok' : '');
+  el.textContent = tipo === 'salvando' ? 'Salvando...' : tipo === 'salvo' ? 'Salvo ✓' : tipo === 'erro' ? 'Erro ao salvar. Verifique a internet.' : '';
+}
+function erroEst(err){
+  if(err && (err.codigo === 'sessao_invalida' || err.codigo === 'sem_permissao')) return tratarErro(err);
+  setStatusEst('erro');
+}
+const fmtDataHora = d => `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} às ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+
+function infoAtualizacao(e){
+  if(!e.atualizado_em) return { cls: 'ruim', rot: 'Nunca atualizado', texto: 'Sem contagem registrada' };
+  const d = new Date(e.atualizado_em);
+  const diaISO = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  const dias = diasEntre(diaISO, hojeISO());
+  const texto = fmtDataHora(d);
+  if(dias <= 0) return { cls: 'ok', rot: 'Atualizado hoje', texto };
+  if(dias === 1) return { cls: 'aviso', rot: 'Ontem', texto };
+  return { cls: 'ruim', rot: `Há ${dias} dias`, texto };
+}
+
+function linhaEstHTML(e){
+  const inf = infoAtualizacao(e);
+  return `
+  <div class="est-linha ${inf.cls === 'ok' ? '' : 'velho'}" data-e="${e.id}">
+    <span class="e-cor"><i class="dot" style="background:${corHex(e.nome)}"></i>${esc(e.nome)}</span>
+    <span class="e-qtd"><b>${Number(e.qtd) || 0}</b><small>caixas</small></span>
+    <span class="e-quando"><span class="bd ${inf.cls}">${inf.rot}</span><em>${inf.texto}</em>${e.atualizado_por ? `<span>por ${esc(e.atualizado_por)}</span>` : ''}</span>
+    <span class="e-novo">
+      <input type="number" min="0" max="9999999" inputmode="numeric" data-campo="estNova" placeholder="Nova qtd" aria-label="Nova contagem de ${esc(e.nome)}">
+      <button class="btn small" data-acao="estSalvar" type="button">Salvar</button>
+      <button class="btn ghost small" data-acao="estConfirmar" type="button" title="Confirmar que a quantidade atual está correta" aria-label="Confirmar quantidade atual">✓</button>
+    </span>
+    <span class="e-acoes">
+      <button class="icone" data-acao="estHistorico" type="button" title="Histórico de contagens" aria-label="Histórico">🕘</button>
+      ${papel === 'admin' ? `<button class="icone" data-acao="estExcluir" type="button" title="Excluir cor" aria-label="Excluir cor">🗑</button>` : ''}
+    </span>
+  </div>`;
+}
+
+function resumoEstoque(){
+  $('estTotal').textContent = estoque.reduce((s,e)=> s + (Number(e.qtd) || 0), 0);
+  $('estHoje').textContent = `${estoque.filter(e => infoAtualizacao(e).cls === 'ok').length}/${estoque.length}`;
+}
+
+function desenharEstoque(){
+  resumoEstoque();
+  const alvo = $('estLista');
+  if(!estoque.length){
+    alvo.innerHTML = '<div class="estvazio">Nenhuma cor cadastrada ainda. Adicione acima (pode digitar várias, separadas por vírgula).</div>';
+    return;
+  }
+  const lista = soPendentes ? estoque.filter(e => infoAtualizacao(e).cls !== 'ok') : estoque;
+  if(!lista.length){ alvo.innerHTML = '<div class="estvazio">Tudo atualizado hoje ✓</div>'; return; }
+  alvo.innerHTML = `<div class="est-linha cab"><span>Cor</span><span>Em estoque</span><span>Última atualização</span><span>Nova contagem</span><span></span></div>` + lista.map(linhaEstHTML).join('');
+}
+
+async function carregarEstoque(){
+  try{
+    estoque = await rpc('estoque_listar', { p_token: token });
+    desenharEstoque();
+  }catch(err){
+    erroEst(err);
+    if(!estoque.length){
+      $('estLista').innerHTML = `<div class="estvazio">${err && err.pgrst === 'PGRST202'
+        ? 'O banco ainda não tem o estoque. No Supabase, abra o <b>SQL Editor</b>, cole o arquivo <code>setup_estoque.sql</code> e clique em <b>Run</b>.'
+        : 'Não foi possível carregar o estoque. Verifique a internet.'}</div>`;
+    }
+  }
+}
+
+async function salvarEstoque(row, valor){
+  const est = estoque.find(x=>x.id === row.dataset.e);
+  if(!est || est.busy) return;
+  const n = parseInt(valor, 10);
+  if(!(n >= 0 && n <= 9999999)) return;
+  est.busy = true; setStatusEst('salvando');
+  try{
+    const r = await rpc('estoque_atualizar', { p_token: token, p_id: est.id, p_qtd: n });
+    est.qtd = r.qtd; est.atualizado_em = r.atualizado_em; est.atualizado_por = r.atualizado_por;
+    setStatusEst('salvo');
+    const prox = row.nextElementSibling;
+    if(soPendentes && infoAtualizacao(est).cls === 'ok'){
+      row.remove();
+    }else{
+      const tmp = document.createElement('div'); tmp.innerHTML = linhaEstHTML(est);
+      row.replaceWith(tmp.firstElementChild);
+    }
+    resumoEstoque();
+    if(!$('estLista').querySelector('[data-e]')) desenharEstoque();
+    const inp = prox && prox.querySelector && prox.querySelector('[data-campo="estNova"]');
+    if(inp) inp.focus();
+  }catch(err){ erroEst(err); }
+  finally{ est.busy = false; }
+}
+
+$('estLista').addEventListener('keydown', e=>{
+  if(e.key !== 'Enter' || !e.target.dataset || e.target.dataset.campo !== 'estNova') return;
+  e.preventDefault();
+  const row = e.target.closest('[data-e]');
+  if(e.target.value === ''){            // Enter vazio: pula para a próxima cor
+    const nx = row.nextElementSibling; const inp = nx && nx.querySelector('[data-campo="estNova"]');
+    if(inp) inp.focus();
+    return;
+  }
+  salvarEstoque(row, e.target.value);
+});
+
+$('estLista').addEventListener('click', e=>{
+  const btn = e.target.closest('[data-acao]'); if(!btn) return;
+  const row = btn.closest('[data-e]'); if(!row) return;
+  const est = estoque.find(x=>x.id === row.dataset.e); if(!est) return;
+  const acao = btn.dataset.acao;
+  if(acao === 'estSalvar'){
+    const inp = row.querySelector('[data-campo="estNova"]');
+    if(inp.value === '') return inp.focus();
+    salvarEstoque(row, inp.value);
+  }else if(acao === 'estConfirmar'){
+    salvarEstoque(row, est.qtd);
+  }else if(acao === 'estHistorico'){
+    abrirHistorico(est);
+  }else if(acao === 'estExcluir'){
+    excluirCor(est);
+  }
+});
+
+$('soPendentes').addEventListener('change', e=>{ soPendentes = e.target.checked; desenharEstoque(); });
+
+$('formAddCor').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const vistos = new Set(); const nomes = [];
+  $('novasCores').value.split(/[,;\n]+/).map(capitalizar).filter(Boolean).forEach(n => {
+    const k = norm(n); if(!vistos.has(k)){ vistos.add(k); nomes.push(n.slice(0, 40)); }
+  });
+  if(!nomes.length) return;
+  const btn = e.target.querySelector('button'); btn.disabled = true;
+  try{
+    const r = await rpc('estoque_adicionar', { p_token: token, p_nomes: nomes });
+    $('novasCores').value = '';
+    if(r.adicionadas) msg($('estMsg'), `${r.adicionadas} cor(es) adicionada(s).` + (r.ignoradas ? ` ${r.ignoradas} já existia(m).` : ''), 'ok');
+    else msg($('estMsg'), 'Essas cores já estão cadastradas.', 'erro');
+    await carregarEstoque();
+  }catch(err){
+    erroEst(err);
+    msg($('estMsg'), 'Não foi possível adicionar. Verifique a internet.', 'erro');
+  }
+  btn.disabled = false;
+});
+
+async function excluirCor(est){
+  if(!confirm(`Excluir a cor "${est.nome}"?\nO histórico de contagens dela também será apagado.`)) return;
+  try{
+    await rpc('estoque_excluir', { p_token: token, p_id: est.id });
+    estoque = estoque.filter(x=>x.id !== est.id);
+    desenharEstoque();
+  }catch(err){ erroEst(err); }
+}
+
+async function abrirHistorico(est){
+  $('histTitulo').textContent = est.nome;
+  $('histCorpo').innerHTML = '<div class="carregando">Carregando...</div>';
+  $('overlayHist').classList.remove('hidden');
+  try{
+    const h = await rpc('estoque_historico', { p_token: token, p_id: est.id });
+    $('histCorpo').innerHTML = h.length ? h.map(x => {
+      const delta = x.qtd_nova - x.qtd_anterior;
+      const valor = delta === 0
+        ? `${x.qtd_nova} <small>(confirmado)</small>`
+        : `${x.qtd_anterior} → ${x.qtd_nova} <small>(${delta > 0 ? '+' : ''}${delta})</small>`;
+      return `<div class="grp-row"><span>${fmtDataHora(new Date(x.criado_em))}<br><small style="color:var(--suave)">por ${esc(x.usuario)}</small></span><span class="n">${valor}</span></div>`;
+    }).join('') : '<div class="carregando">Ainda não há contagens registradas.</div>';
+  }catch(err){
+    $('histCorpo').innerHTML = '<div class="carregando">Não foi possível carregar o histórico.</div>';
+    erroEst(err);
+  }
+}
+function fecharHist(){ $('overlayHist').classList.add('hidden'); }
+$('fecharHist').addEventListener('click', fecharHist);
+$('overlayHist').addEventListener('mousedown', e=>{ if(e.target === $('overlayHist')) fecharHist(); });
+
+/* ---------- painel de cerdas ---------- */
+const UNIDADE_CERDA = 'unidades';      // troque aqui se contarem em kg, pacotes, etc.
+let cerdas = [];
+let cerdasMov = [];
+const cerdaTipo = {};                  // tipo de lançamento escolhido em cada cor (lembra entre lançamentos)
+
+function setStatusCerdas(tipo){
+  const el = $('statusCerdas');
+  el.className = 'status ' + (tipo === 'erro' ? 'erro' : tipo === 'salvo' ? 'ok' : '');
+  el.textContent = tipo === 'salvando' ? 'Salvando...' : tipo === 'salvo' ? 'Salvo ✓' : tipo === 'erro' ? 'Erro ao salvar. Verifique a internet.' : '';
+}
+function erroCerdas(err){
+  if(err && (err.codigo === 'sessao_invalida' || err.codigo === 'sem_permissao')) return tratarErro(err);
+  setStatusCerdas('erro');
+}
+
+function cardCerdaHTML(c){
+  const inf = infoAtualizacao(c);
+  const t = cerdaTipo[c.id] || 'contagem';
+  const opcoes = [['entrada', 'Entrada'], ['saida', 'Saída'], ['contagem', 'Contagem']];
+  return `
+  <article class="cerda" data-k="${c.id}">
+    <div class="cerda-head">
+      <i class="swatch" style="background:${corHex(c.cor)}"></i>
+      <div class="cerda-nome">${esc(c.cor)}<small>Cerdas</small></div>
+      <div class="cerda-qtd"><b>${Number(c.qtd) || 0}</b><small>${UNIDADE_CERDA}</small></div>
+    </div>
+    <div class="cerda-quando"><span class="bd ${inf.cls}">${inf.rot}</span><em>${inf.texto}</em>${c.atualizado_por ? `<span>por ${esc(c.atualizado_por)}</span>` : ''}</div>
+    <form class="cerda-form" data-form="cerda" autocomplete="off">
+      <div class="tipos tres" role="radiogroup" aria-label="Tipo de lançamento">
+        ${opcoes.map(([v, r]) => `<label class="tipo"><input type="radio" name="mov-${c.id}" value="${v}" ${t === v ? 'checked' : ''}><span>${r}</span></label>`).join('')}
+      </div>
+      <div class="cerda-linha">
+        <input data-campo="cerdaQtd" type="number" min="0" max="9999999" inputmode="numeric" placeholder="${t === 'contagem' ? 'Qtd. contada' : 'Quantidade'}" aria-label="Quantidade de cerdas ${esc(c.cor)}">
+        <button class="btn" type="submit">Registrar</button>
+        <button class="btn ghost" type="button" data-acao="cerdaConfirmar" title="Confirmar que o valor atual está correto" aria-label="Confirmar valor atual">✓</button>
+      </div>
+    </form>
+    <div class="dica"><b>Entrada</b> soma, <b>Saída</b> subtrai e <b>Contagem</b> troca o total pelo valor contado. Pressione <kbd>Enter</kbd> para registrar; ✓ confirma o valor atual.</div>
+  </article>`;
+}
+
+function totalCerdas(){
+  $('cerdasTotal').textContent = cerdas.reduce((s, c) => s + (Number(c.qtd) || 0), 0);
+}
+function desenharCerdas(){
+  totalCerdas();
+  $('cerdasGrid').innerHTML = cerdas.length
+    ? cerdas.map(cardCerdaHTML).join('')
+    : '<div class="estvazio">Nenhuma cor de cerda cadastrada.</div>';
+}
+function atualizarCardCerda(c){
+  const el = $('cerdasGrid').querySelector(`[data-k="${c.id}"]`);
+  if(!el) return desenharCerdas();
+  const tmp = document.createElement('div'); tmp.innerHTML = cardCerdaHTML(c);
+  el.replaceWith(tmp.firstElementChild);
+  totalCerdas();
+}
+
+function desenharMovsCerdas(){
+  const alvo = $('cerdasHist');
+  if(!cerdasMov.length){ alvo.innerHTML = '<div class="estvazio">Nenhuma movimentação registrada ainda.</div>'; return; }
+  alvo.innerHTML = `<div class="mov cab"><span>Data e hora</span><span>Cor</span><span>Movimentação</span><span style="text-align:right">Ficou</span></div>` +
+    cerdasMov.map(m => {
+      let badge, valor;
+      if(m.tipo === 'entrada'){ badge = '<span class="bd ok">Entrada</span>'; valor = `+${m.qtd}`; }
+      else if(m.tipo === 'saida'){ badge = '<span class="bd aviso">Saída</span>'; valor = `−${m.qtd}`; }
+      else{
+        const d = m.qtd_nova - m.qtd_anterior;
+        badge = '<span class="bd cont">Contagem</span>';
+        valor = d === 0 ? 'confirmado' : (d > 0 ? '+' : '−') + Math.abs(d);
+      }
+      return `<div class="mov">
+        <span class="quando">${fmtDataHora(new Date(m.criado_em))}<small>por ${esc(m.usuario)}</small></span>
+        <span class="cor"><i class="dot" style="background:${corHex(m.cor)}"></i>${esc(m.cor)}</span>
+        <span class="delta">${badge}${valor}</span>
+        <span class="fim">${m.qtd_nova}<small>antes: ${m.qtd_anterior}</small></span>
+      </div>`;
+    }).join('');
+}
+
+async function carregarCerdas(){
+  try{
+    const [lista, movs] = await Promise.all([
+      rpc('cerdas_listar',   { p_token: token }),
+      rpc('cerdas_historico', { p_token: token, p_limite: 40 })
+    ]);
+    cerdas = lista; cerdasMov = movs;
+    desenharCerdas(); desenharMovsCerdas();
+  }catch(err){
+    erroCerdas(err);
+    if(!cerdas.length){
+      $('cerdasGrid').innerHTML = `<div class="estvazio" style="grid-column:1/-1">${err && err.pgrst === 'PGRST202'
+        ? 'O banco ainda não tem o painel de cerdas. No Supabase, abra o <b>SQL Editor</b>, cole o arquivo <code>setup_cerdas.sql</code> e clique em <b>Run</b>.'
+        : 'Não foi possível carregar as cerdas. Verifique a internet.'}</div>`;
+    }
+  }
+}
+
+async function registrarCerda(id, tipo, valor){
+  const c = cerdas.find(x => x.id === id);
+  if(!c || c.busy) return false;
+  const n = parseInt(valor, 10);
+  if(!(n >= 0 && n <= 9999999)) return false;
+  if(tipo !== 'contagem' && n < 1) return false;
+  if(tipo === 'saida' && n > (Number(c.qtd) || 0)){
+    msg($('cerdasMsg'), `Saída maior que o estoque atual (${Number(c.qtd) || 0}) de cerdas ${c.cor.toLowerCase()}s.`, 'erro');
+    return false;
+  }
+  c.busy = true; msg($('cerdasMsg'), ''); setStatusCerdas('salvando');
+  try{
+    const r = await rpc('cerdas_movimentar', { p_token: token, p_id: id, p_tipo: tipo, p_qtd: n });
+    c.qtd = r.qtd; c.atualizado_em = r.atualizado_em; c.atualizado_por = r.atualizado_por;
+    setStatusCerdas('salvo');
+    try{ cerdasMov = await rpc('cerdas_historico', { p_token: token, p_limite: 40 }); desenharMovsCerdas(); }catch(e){}
+    return true;
+  }catch(err){
+    if(err && err.codigo === 'estoque_insuficiente'){
+      setStatusCerdas('');
+      msg($('cerdasMsg'), 'Saída maior que o estoque atual. Atualize a tela e confira o total.', 'erro');
+      carregarCerdas();
+    }else erroCerdas(err);
+    return false;
+  }finally{ c.busy = false; }
+}
+
+function focarCerda(id){
+  const el = $('cerdasGrid').querySelector(`[data-k="${id}"] [data-campo="cerdaQtd"]`);
+  if(el) el.focus();
+}
+
+$('cerdasGrid').addEventListener('submit', async e=>{
+  e.preventDefault();
+  const form = e.target.closest('[data-form="cerda"]'); if(!form) return;
+  const id = form.closest('[data-k]').dataset.k;
+  const tipo = form.querySelector('input[type="radio"]:checked').value;
+  const inp = form.querySelector('[data-campo="cerdaQtd"]');
+  if(inp.value === '') return inp.focus();
+  const c = cerdas.find(x => x.id === id);
+  if(await registrarCerda(id, tipo, inp.value)){
+    atualizarCardCerda(c);
+    focarCerda(id);
+  }
+});
+
+$('cerdasGrid').addEventListener('change', e=>{
+  if(e.target.type !== 'radio') return;
+  const card = e.target.closest('[data-k]');
+  cerdaTipo[card.dataset.k] = e.target.value;
+  card.querySelector('[data-campo="cerdaQtd"]').placeholder = e.target.value === 'contagem' ? 'Qtd. contada' : 'Quantidade';
+});
+
+$('cerdasGrid').addEventListener('click', async e=>{
+  const btn = e.target.closest('[data-acao="cerdaConfirmar"]'); if(!btn) return;
+  const id = btn.closest('[data-k]').dataset.k;
+  const c = cerdas.find(x => x.id === id); if(!c) return;
+  if(await registrarCerda(id, 'contagem', c.qtd)) atualizarCardCerda(c);
 });
 
 iniciar();
