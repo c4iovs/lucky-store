@@ -312,6 +312,14 @@
     .e-acoes{justify-content:flex-end}
   }
 
+  .lancar-linha{display:flex;gap:8px}
+  .lancar-linha input{flex:1;min-width:0}
+  .lancar-linha .btn{flex:none;padding-left:22px;padding-right:22px}
+  /* celular/tablet: campos com 16px impedem o zoom automático do iPhone */
+  @media (hover:none) and (pointer:coarse){
+    input:not([type=radio]):not([type=checkbox]){font-size:16px !important}
+  }
+
   /* ---------- cerdas ---------- */
   .subtitulo{font-family:var(--serif);font-size:1.45rem;color:var(--roxo-900);font-weight:600;margin:34px 0 8px}
   .tipos.tres{grid-template-columns:repeat(3,1fr)}
@@ -497,7 +505,7 @@
         <div class="toolbar">
           <div>
             <h2 class="titulo-sec">Painel de capas</h2>
-            <p class="sub-sec">Caixas em estoque por cor. Digite a contagem do dia e pressione Enter (vai para a próxima cor). Use ✓ para confirmar que a quantidade continua a mesma. A data da última atualização é registrada pelo servidor.</p>
+            <p class="sub-sec">Caixas em estoque por cor. Digite a contagem do dia e toque em Salvar. O botão ✓ da própria linha confirma que a quantidade continua a mesma. A data da última atualização é registrada pelo servidor.</p>
           </div>
           <div class="toolbar-dir">
             <span class="status" id="statusEst"></span>
@@ -594,8 +602,8 @@
 /* ============================================================
    LUCKY STORE – versão com banco de dados (Supabase)
    ============================================================ */
-const SUPABASE_URL = 'https://kkcapvxwusjsakmslgsu.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_gKk19mmzaXFTC_NJ0klgdg_meEstVD5';
+const SUPABASE_URL = 'https://enlujmnxmiuzbkzcmhgs.supabase.co';
+const SUPABASE_KEY = 'sb_publishable_Mj92DlOVYxL62FCtyi4nOQ_pk2rhpM4';
 /* ============================================================ */
 
 const $ = id => document.getElementById(id);
@@ -706,8 +714,8 @@ async function iniciar(){
   let st;
   try{ st = await rpc('status_acesso'); }
   catch(e){
-    if(e.pgrst === 'PGRST202') avisar('O banco ainda não foi preparado. No Supabase, abra o <b>SQL Editor</b>, cole o conteúdo do arquivo <code>setup.sql</code> e clique em <b>Run</b>.');
-    else avisar('Não consegui falar com o banco de dados. Confira a URL e a chave no começo do <code>index.html</code> e a sua internet.');
+    if(e.pgrst === 'PGRST202' || e.pgrst === '42501') avisar('O banco ainda não foi preparado. No Supabase, abra o <b>SQL Editor</b>, clique em <b>New query</b>, cole o conteúdo do arquivo <code>setup_completo.sql</code> e clique em <b>Run</b>. Depois atualize esta página.');
+    else avisar('Não consegui falar com o banco de dados. Confira a URL e a chave no começo do <code>index.html</code> (linhas <code>SUPABASE_URL</code> e <code>SUPABASE_KEY</code>) e a sua internet.<br><small style="color:#7a6b86">Detalhe técnico: ' + esc(e.message || 'sem resposta') + '</small>');
     return;
   }
   falhasServidor = st.falhas || 0;
@@ -898,10 +906,12 @@ function cardHTML(c){
         <div class="tipos" role="radiogroup" aria-label="Tipo de caixa">
           ${TIPOS.map(t => `<label class="tipo"><input type="radio" name="tipo-${c.id}" value="${t}" ${(c.tipo || TIPOS[0]) === t ? 'checked' : ''}><span>${t}</span></label>`).join('')}
         </div>
-        <input data-campo="novaQtd" type="number" min="1" inputmode="numeric" placeholder="Quantidade de caixas" aria-label="Quantidade de caixas">
-        <button type="submit" hidden></button>
+        <div class="lancar-linha">
+          <input data-campo="novaQtd" type="number" min="1" inputmode="numeric" placeholder="Quantidade de caixas" aria-label="Quantidade de caixas">
+          <button class="btn" type="submit">Registrar</button>
+        </div>
       </form>
-      <div class="dica">Escolha o tipo, digite a quantidade e pressione <kbd>Enter</kbd> — o mesmo tipo é somado.</div>
+      <div class="dica">Escolha o tipo, digite a quantidade e toque em <b>Registrar</b>. O mesmo tipo é somado.</div>
 
       ${visiveis.length ? `
       <ul class="tabela">
@@ -1420,7 +1430,7 @@ async function carregarEstoque(){
     erroEst(err);
     if(!estoque.length){
       $('estLista').innerHTML = `<div class="estvazio">${err && err.pgrst === 'PGRST202'
-        ? 'O banco ainda não tem o estoque. No Supabase, abra o <b>SQL Editor</b>, cole o arquivo <code>setup_estoque.sql</code> e clique em <b>Run</b>.'
+        ? 'O banco ainda não tem o estoque. No Supabase, abra o <b>SQL Editor</b>, cole o arquivo <code>setup_completo.sql</code> e clique em <b>Run</b>.'
         : 'Não foi possível carregar o estoque. Verifique a internet.'}</div>`;
     }
   }
@@ -1573,7 +1583,7 @@ function cardCerdaHTML(c){
         <button class="btn ghost" type="button" data-acao="cerdaConfirmar" title="Confirmar que o valor atual está correto" aria-label="Confirmar valor atual">✓</button>
       </div>
     </form>
-    <div class="dica"><b>Entrada</b> soma, <b>Saída</b> subtrai e <b>Contagem</b> troca o total pelo valor contado. Pressione <kbd>Enter</kbd> para registrar; ✓ confirma o valor atual.</div>
+    <div class="dica"><b>Entrada</b> soma, <b>Saída</b> subtrai e <b>Contagem</b> troca o total pelo valor contado. Toque em <b>Registrar</b>; o ✓ confirma que o valor atual está certo.</div>
   </article>`;
 }
 
@@ -1628,7 +1638,7 @@ async function carregarCerdas(){
     erroCerdas(err);
     if(!cerdas.length){
       $('cerdasGrid').innerHTML = `<div class="estvazio" style="grid-column:1/-1">${err && err.pgrst === 'PGRST202'
-        ? 'O banco ainda não tem o painel de cerdas. No Supabase, abra o <b>SQL Editor</b>, cole o arquivo <code>setup_cerdas.sql</code> e clique em <b>Run</b>.'
+        ? 'O banco ainda não tem o painel de cerdas. No Supabase, abra o <b>SQL Editor</b>, cole o arquivo <code>setup_completo.sql</code> e clique em <b>Run</b>.'
         : 'Não foi possível carregar as cerdas. Verifique a internet.'}</div>`;
     }
   }
